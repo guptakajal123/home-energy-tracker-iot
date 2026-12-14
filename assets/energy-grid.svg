@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Home Energy Intelligence</title>
+  <desc id="desc">A glowing smart home connected to an animated energy grid, with live consumption telemetry and a pulsing clean-energy core.</desc>
+  <defs>
+    <linearGradient id="background" x1="120" y1="30" x2="1050" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1022"/>
+      <stop offset=".52" stop-color="#111832"/>
+      <stop offset="1" stop-color="#101126"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="312" y1="122" x2="607" y2="373" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#273F69"/>
+      <stop offset=".48" stop-color="#172745"/>
+      <stop offset="1" stop-color="#10192D"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="295" y1="137" x2="470" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54F0D1"/>
+      <stop offset=".52" stop-color="#6DABFF"/>
+      <stop offset="1" stop-color="#A97AFF"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="321" y1="225" x2="600" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58F4D2"/>
+      <stop offset="1" stop-color="#8B75FF"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="146" y1="387" x2="1017" y2="378" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#48EBD2" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#48EBD2"/>
+      <stop offset=".72" stop-color="#8793FF"/>
+      <stop offset="1" stop-color="#BA75FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="722" y1="143" x2="1052" y2="435" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2948" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#151A32" stop-opacity=".94"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 325 -515 0 479 250)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315E9C" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#101126" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="46" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)">
+      <path d="M46 0H0V30" stroke="#90A8FF" stroke-opacity=".14"/>
+    </pattern>
+    <clipPath id="scene">
+      <rect x="1" y="1" width="1198" height="558" rx="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#scene)">
+    <rect width="1200" height="560" rx="26" fill="url(#background)"/>
+    <rect width="1200" height="560" fill="url(#aura)"/>
+    <circle cx="432" cy="249" r="204" fill="#45EAD1" opacity=".06" filter="url(#blur)">
+      <animate attributeName="opacity" values=".035;.1;.035" dur="5s" repeatCount="indefinite"/>
+    </circle>
+
+    <g fill="#D9E7FF">
+      <circle cx="72" cy="93" r="1.5" opacity=".65"/>
+      <circle cx="190" cy="178" r="1" opacity=".55"/>
+      <circle cx="639" cy="74" r="1.5" opacity=".7"/>
+      <circle cx="688" cy="113" r="1" opacity=".55"/>
+      <circle cx="1054" cy="79" r="1.5" opacity=".7"/>
+      <circle cx="1127" cy="132" r="1" opacity=".65"/>
+      <circle cx="93" cy="286" r="1" opacity=".5"/>
+      <circle cx="653" cy="196" r="1.3" opacity=".6"/>
+      <circle cx="1091" cy="291" r="1.2" opacity=".5"/>
+      <circle cx="814" cy="489" r="1.3" opacity=".55"/>
+    </g>
+    <g fill="#8CF8E2">
+      <circle cx="141" cy="140" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="611" cy="161" r="2"><animate attributeName="opacity" values="1;.25;1" dur="3.1s" repeatCount="indefinite"/></circle>
+      <circle cx="1080" cy="205" r="2"><animate attributeName="opacity" values=".25;1;.25" dur="2.3s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <text x="64" y="67" fill="#8CF8E2" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="3.2">CONNECTED LIVING · REAL-TIME INTELLIGENCE</text>
+    <text x="64" y="102" fill="#F3F6FF" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing=".2">A clearer view of home energy.</text>
+    <text x="65" y="126" fill="#9AA9C8" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing=".3">From device signal to energy insight — one connected system.</text>
+
+    <ellipse cx="451" cy="443" rx="286" ry="37" fill="#45EAD1" opacity=".12" filter="url(#blur)"/>
+    <path d="M108 448H701L785 410H1137" stroke="#8E8BFF" stroke-opacity=".32" stroke-width="1"/>
+    <path d="M110 458H696L783 420H1132" stroke="#53E9D1" stroke-opacity=".25" stroke-width="1"/>
+    <path d="M91 470H691L781 430H1148" stroke="#8E8BFF" stroke-opacity=".18" stroke-width="1"/>
+    <path d="M153 414H747M122 430H731M97 446H715" stroke="#8097D9" stroke-opacity=".18" stroke-width="1"/>
+    <path d="M200 390L163 471M289 390L272 471M378 390L380 471M467 390L488 471M556 390L596 471M645 390L704 471" stroke="#8097D9" stroke-opacity=".14" stroke-width="1"/>
+    <path d="M73 464H710" stroke="url(#beam)" stroke-width="2" stroke-dasharray="10 25">
+      <animate attributeName="stroke-dashoffset" from="0" to="-70" dur="2.6s" repeatCount="indefinite"/>
+    </path>
+
+    <g filter="url(#softGlow)" opacity=".55">
+      <path d="M262 214L423 107L601 220" stroke="#48EBD2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M601 220L550 251" stroke="#AB79FF" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M272 217L423 116L592 222V366H272V217Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M423 116V365" stroke="#75A9FF" stroke-opacity=".48" stroke-width="1.5"/>
+    <path d="M272 217L423 116L592 222" stroke="url(#roof)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M297 220L422 137L565 224" stroke="#C2D3FF" stroke-opacity=".12"/>
+    <path d="M289 241H574M288 272H574M287 303H574M286 334H574" stroke="#92B4FF" stroke-opacity=".11"/>
+    <path d="M323 248V345M361 248V345M400 248V345M443 248V345M482 248V345M522 248V345M558 248V345" stroke="#92B4FF" stroke-opacity=".1"/>
+
+    <path d="M297 239L359 198L418 239V291H297V239Z" fill="#14233A" stroke="#7BF2DD" stroke-opacity=".85" stroke-width="1.5"/>
+    <path d="M309 239L359 206L406 239" stroke="#7BF2DD" stroke-opacity=".3"/>
+    <path d="M309 249H406M309 261H406M309 273H406M309 285H406" stroke="#7BF2DD" stroke-opacity=".18"/>
+    <path d="M326 241V291M343 230V291M362 229V291M381 240V291M397 251V291" stroke="#7BF2DD" stroke-opacity=".18"/>
+    <path d="M297 239L359 198L418 239" stroke="#75F3DC" stroke-width="2" filter="url(#softGlow)"/>
+    <path d="M359 198V184" stroke="#75F3DC" stroke-width="2"/>
+    <circle cx="359" cy="179" r="4" fill="#78F5DD" filter="url(#softGlow)">
+      <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".7;1;.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <path d="M367 307H411V366H367V307Z" fill="#1B2D48" stroke="#8B9EFF" stroke-opacity=".75"/>
+    <path d="M376 318H402V347H376V318Z" fill="#111A30"/>
+    <path d="M384 366V339A5 5 0 0 1 394 339V366" fill="#43E2CC" fill-opacity=".72"/>
+    <path d="M468 270H558V338H468V270Z" fill="#192B46" stroke="#8B9EFF" stroke-opacity=".6"/>
+    <path d="M478 280H548V327H478V280Z" fill="#101A30"/>
+    <path d="M483 319L500 306L511 312L534 289" stroke="#65EAD7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+    <circle cx="534" cy="289" r="3" fill="#8A88FF" filter="url(#softGlow)"/>
+
+    <path d="M254 381C331 395 388 394 456 380S584 362 656 375" stroke="url(#beam)" stroke-width="2" stroke-dasharray="7 12" opacity=".9">
+      <animate attributeName="stroke-dashoffset" from="0" to="-76" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <circle r="4" fill="#8CF8E2" filter="url(#softGlow)">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M254 381C331 395 388 394 456 380S584 362 656 375"/>
+    </circle>
+    <circle r="3" fill="#A987FF" filter="url(#softGlow)">
+      <animateMotion dur="3.2s" begin="-1.7s" repeatCount="indefinite" path="M254 381C331 395 388 394 456 380S584 362 656 375"/>
+    </circle>
+
+    <g transform="translate(716 153)">
+      <rect width="418" height="285" rx="18" fill="url(#card)" stroke="#8195D2" stroke-opacity=".27"/>
+      <path d="M0 49H418" stroke="#8195D2" stroke-opacity=".2"/>
+      <circle cx="25" cy="25" r="5" fill="#63EBD3"/>
+      <circle cx="25" cy="25" r="10" stroke="#63EBD3" stroke-opacity=".2">
+        <animate attributeName="r" values="8;12;8" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".7;.2;.7" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="43" y="29" fill="#E8EDFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">ENERGY FLOW · PREVIEW</text>
+      <text x="352" y="29" fill="#78EAD8" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1">● ONLINE</text>
+
+      <text x="25" y="85" fill="#9EABC7" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="1.5">SAMPLE CONSUMPTION</text>
+      <text x="23" y="132" fill="#F5F7FF" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700">2.84</text>
+      <text x="131" y="130" fill="#8C9ABB" font-family="Arial, Helvetica, sans-serif" font-size="13">kWh</text>
+      <rect x="261" y="94" width="128" height="26" rx="13" fill="#49D9BA" fill-opacity=".12"/>
+      <text x="276" y="111" fill="#75EBD4" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700">↓ 12% SAMPLE TREND</text>
+
+      <path d="M26 184C48 174 61 188 81 173S112 181 134 156S164 173 185 159S214 178 234 146S265 161 286 136S318 150 340 126S364 137 391 108" stroke="#52E8D0" stroke-opacity=".2" stroke-width="12" stroke-linecap="round" filter="url(#blur)"/>
+      <path d="M26 184C48 174 61 188 81 173S112 181 134 156S164 173 185 159S214 178 234 146S265 161 286 136S318 150 340 126S364 137 391 108" stroke="url(#edge)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="391" cy="108" r="4" fill="#85F8E3" filter="url(#softGlow)">
+        <animate attributeName="r" values="3;5;3" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M26 204H392" stroke="#8195D2" stroke-opacity=".2"/>
+      <text x="26" y="224" fill="#8391B1" font-family="Arial, Helvetica, sans-serif" font-size="9">08:00</text>
+      <text x="133" y="224" fill="#8391B1" font-family="Arial, Helvetica, sans-serif" font-size="9">12:00</text>
+      <text x="247" y="224" fill="#8391B1" font-family="Arial, Helvetica, sans-serif" font-size="9">16:00</text>
+      <text x="366" y="224" fill="#8391B1" font-family="Arial, Helvetica, sans-serif" font-size="9">NOW</text>
+      <path d="M26 244H392" stroke="#8195D2" stroke-opacity=".15"/>
+      <circle cx="32" cy="263" r="4" fill="#67EBD4"/>
+      <text x="44" y="267" fill="#AEB9D2" font-family="Arial, Helvetica, sans-serif" font-size="10">Devices streaming</text>
+      <text x="367" y="267" text-anchor="end" fill="#EDF1FF" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">DEMO DATA</text>
+    </g>
+
+    <text x="64" y="523" fill="#6F7F9F" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2">OBSERVE</text>
+    <path d="M130 519H164" stroke="#425474"/>
+    <text x="174" y="523" fill="#6F7F9F" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2">UNDERSTAND</text>
+    <path d="M273 519H307" stroke="#425474"/>
+    <text x="317" y="523" fill="#6F7F9F" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2">OPTIMIZE</text>
+    <text x="1135" y="523" text-anchor="end" fill="#647390" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="1.4">JAVA 21 · SPRING BOOT · KAFKA</text>
+    <rect x=".5" y=".5" width="1199" height="559" rx="25.5" stroke="#91A5E8" stroke-opacity=".2"/>
+  </g>
+</svg>

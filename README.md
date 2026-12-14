@@ -1,6 +1,23 @@
-# Home Energy Tracker IoT
+<div align="center">
+  <h1>HOME ENERGY <span>INTELLIGENCE</span></h1>
+  <p><strong>A living energy network for the connected home.</strong></p>
+  <p>Stream device readings. Reveal consumption patterns. Turn energy data into smarter decisions.</p>
+  <img src="assets/energy-grid.svg" alt="Animated 3D home energy visualization with a glowing smart home, streaming energy paths, and live usage telemetry" width="100%" />
+  <br />
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#microservices">Microservices</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#future-development-roadmap">Roadmap</a>
+  <br /><br />
+  <img src="https://img.shields.io/badge/Java-21-9B72FF?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+  <img src="https://img.shields.io/badge/Spring_Boot-Backend-35D7C2?style=for-the-badge&logo=springboot&logoColor=07111F" alt="Spring Boot backend" />
+  <img src="https://img.shields.io/badge/Apache_Kafka-Event_streams-FF8A65?style=for-the-badge&logo=apachekafka&logoColor=07111F" alt="Apache Kafka event streams" />
+  <img src="https://img.shields.io/badge/InfluxDB-Time_series-8B7BFF?style=for-the-badge&logo=influxdb&logoColor=white" alt="InfluxDB time-series storage" />
+</div>
 
-Home Energy Tracker IoT is a Java 21 and Spring Boot backend for collecting smart-device energy readings, processing them asynchronously, storing time-series data, and notifying users when configured consumption thresholds are exceeded.
+<br />
+
+> **At a glance** — A Java 21 and Spring Boot microservices backend that collects smart-device energy readings, processes them asynchronously, stores time-series data, and notifies users when configured consumption thresholds are exceeded. The Insight Service can generate usage summaries and saving tips with a locally running Ollama model.
 
 ## Project Status
 
