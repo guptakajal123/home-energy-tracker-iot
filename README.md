@@ -1,155 +1,185 @@
+# ⚡ HOME ENERGY INTELLIGENCE
+
 <div align="center">
-  <h1>HOME ENERGY <span>INTELLIGENCE</span></h1>
-  <p><strong>A living energy network for the connected home.</strong></p>
-  <p>Stream device readings. Reveal consumption patterns. Turn energy data into smarter decisions.</p>
-  <img src="assets/energy-grid.svg" alt="Animated 3D home energy visualization with a glowing smart home, streaming energy paths, and live usage telemetry" width="100%" />
-  <br />
-  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
-  <a href="#microservices">Microservices</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
-  <a href="#future-development-roadmap">Roadmap</a>
-  <br /><br />
-  <img src="https://img.shields.io/badge/Java-21-9B72FF?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
-  <img src="https://img.shields.io/badge/Spring_Boot-Backend-35D7C2?style=for-the-badge&logo=springboot&logoColor=07111F" alt="Spring Boot backend" />
-  <img src="https://img.shields.io/badge/Apache_Kafka-Event_streams-FF8A65?style=for-the-badge&logo=apachekafka&logoColor=07111F" alt="Apache Kafka event streams" />
-  <img src="https://img.shields.io/badge/InfluxDB-Time_series-8B7BFF?style=for-the-badge&logo=influxdb&logoColor=white" alt="InfluxDB time-series storage" />
+
+**A living energy network for the connected home**
+
+[![Java](https://img.shields.io/badge/Java-21-FF6B6B?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-7C4DFF?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Kafka](https://img.shields.io/badge/Kafka-Event_Streams-00C2A8?style=for-the-badge&logo=apachekafka&logoColor=white)](https://kafka.apache.org/)
+[![InfluxDB](https://img.shields.io/badge/InfluxDB-Time_Series-22A7F0?style=for-the-badge&logo=influxdb&logoColor=white)](https://www.influxdata.com/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+
+<br />
+
+<img src="assets/energy-grid.svg" alt="Animated home energy intelligence dashboard" width="100%" />
+
+<p>
+  <a href="#-architecture"><strong>Architecture</strong></a> ·
+  <a href="#-live-data-flow"><strong>Data Flow</strong></a> ·
+  <a href="#-microservices"><strong>Services</strong></a> ·
+  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#-roadmap"><strong>Roadmap</strong></a>
+</p>
+
 </div>
 
 <br />
 
-> **At a glance** — A Java 21 and Spring Boot microservices backend that collects smart-device energy readings, processes them asynchronously, stores time-series data, and notifies users when configured consumption thresholds are exceeded. The Insight Service can generate usage summaries and saving tips with a locally running Ollama model.
+<table>
+<tr>
+<td width="25%" align="center">
 
-## Project Status
+### 📡 INGEST
 
-| Component | Status | Description |
-|---|---|---|
-| User Service | Implemented | User CRUD, email validation on create, and alert-preference fields backed by MySQL/JPA. |
-| Device Service | Implemented | Device CRUD and device-ID listing backed by MySQL/JPA. |
-| Ingestion Service | Implemented | Accepts readings over HTTP and publishes usage events to Kafka. |
-| Usage Service | Implemented | Consumes readings, writes to InfluxDB, periodically aggregates a rolling hour, looks up ownership/preferences, and publishes threshold alerts. |
-| Alert Service | Implemented (basic email flow) | Consumes alert events, attempts email delivery, and records the send result in MySQL. |
-| Insight Service | Implemented | Uses Spring AI and Ollama to generate energy overviews and saving tips from recent usage data. |
-| Data Simulator | Implemented | Provides continuous and parallel mock-data generation modes. |
-| Local Infrastructure | Implemented for development | Docker Compose defines MySQL, Kafka, Kafka UI, InfluxDB, and Mailpit. |
-| Frontend/UI | Not started | The repository currently contains backend services and monitoring tools. |
+Receive device readings
 
-> **Scope note:** This is a local-development project, not a production-hardened deployment. Authentication/authorization, reliable retry and dead-letter policies, idempotency, alert deduplication, and production observability are not fully implemented.
+</td>
+<td width="25%" align="center">
 
-## Recent Update
+### 🌊 STREAM
 
-- Added the **Insight Service** for AI-generated energy consumption summaries and saving tips.
-- Added `InsightController`, `InsightService`, `UsagesClient`, `AIConfig`, and insight response/usage DTOs.
-- Added an X-day usage lookup to the Usage Service for the Insight Service.
-- Added `Device` usage-model and DTO support containing device metadata and aggregated `energyConsumed` values.
-- Integrated Ollama through Spring AI using `qwen2.5-coder:3b` as the default local chat model.
+Move events through Kafka
 
-## Architecture
+</td>
+<td width="25%" align="center">
 
-```text
-Mock or External Device
-        |
-        | HTTP POST
-        v
-Ingestion Service :8082
-        |
-        | Kafka: energy-usage-topic
-        v
-Usage Service :8084
-        |
-        +--> InfluxDB :8072
-        |
-        +--> Device Service :8083 --> MySQL
-        |
-        +--> User Service :8081 --> MySQL
-        |
-        | Kafka: energy-alerts
-        v
-Alert Service :8085
+### 📈 ANALYZE
 
-Usage Service :8084
-        |
-        | HTTP: X-day usage lookup
-        v
-Insight Service :8086
-        |
-        | Ollama Chat API :11434
-        v
-Ollama (qwen2.5-coder:3b)
+Store and aggregate usage
 
-Kafka UI :8080
-Kafka Broker :9094
-MySQL :3307
-InfluxDB :8072
-Mailpit SMTP/UI :1025/:8025
+</td>
+<td width="25%" align="center">
+
+### 💡 INSIGHT
+
+Explain, alert, optimize
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+> **At a glance:** Java 21 microservices collect smart-device readings, publish asynchronous usage events, store time-series data in InfluxDB, deliver threshold alerts, and turn recent consumption into local AI-generated insights.
+
+</div>
+
+---
+
+## 🌈 Project Status
+
+| Component | Status | What it does |
+|:---|:---:|:---|
+| 👤 **User Service** | ✅ | User CRUD, email validation, and alert preferences |
+| 📱 **Device Service** | ✅ | Device CRUD and active device discovery |
+| 📥 **Ingestion Service** | ✅ | HTTP ingestion plus continuous and parallel simulators |
+| 📊 **Usage Service** | ✅ | Kafka consumption, InfluxDB storage, hourly aggregation, and alerts |
+| ✉️ **Alert Service** | ✅ | Email alerts and persisted delivery results |
+| 🤖 **Insight Service** | ✅ | Ollama-powered summaries and energy-saving tips |
+| 🐳 **Local Infrastructure** | ✅ | MySQL, Kafka, Kafka UI, InfluxDB, and Mailpit |
+| 🖥️ **Frontend UI** | 🚧 | Planned; this repository currently provides backend services and tools |
+
+> [!NOTE]
+> This is a local-development project. Authentication, authorization, idempotency, alert deduplication, dead-letter handling, and production observability are planned improvements—not production-ready guarantees.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A[("Smart Devices<br/>or Simulator")] -->|HTTP POST| B["Ingestion<br/>:8082"]
+    B -->|energy-usage-topic| C["Usage<br/>:8084"]
+    C --> D[("InfluxDB<br/>Time Series")]
+    C --> E["Device<br/>:8083"]
+    C --> F["User<br/>:8081"]
+    C -->|energy-alerts| G["Alert<br/>:8085"]
+    G --> H["Mailpit<br/>Inbox"]
+    C -->|X-day usage| I["Insight<br/>:8086"]
+    I -->|Spring AI| J["Ollama<br/>qwen2.5-coder:3b"]
+
+    style A fill:#0ea5e9,stroke:#38bdf8,color:#fff
+    style B fill:#7c3aed,stroke:#a78bfa,color:#fff
+    style C fill:#db2777,stroke:#f472b6,color:#fff
+    style D fill:#059669,stroke:#34d399,color:#fff
+    style E fill:#ea580c,stroke:#fb923c,color:#fff
+    style F fill:#2563eb,stroke:#60a5fa,color:#fff
+    style G fill:#dc2626,stroke:#f87171,color:#fff
+    style H fill:#0891b2,stroke:#22d3ee,color:#fff
+    style I fill:#7c3aed,stroke:#c4b5fd,color:#fff
+    style J fill:#4f46e5,stroke:#818cf8,color:#fff
 ```
 
-The Alert Service listens on port `8085` according to its application
-configuration. Port `8080` is mapped to Kafka UI by Docker Compose.
+---
 
-## Technology Stack
+## 🔄 Live Data Flow
 
-- Java 21
-- Spring Boot
-- Spring Data JPA and Hibernate
-- Flyway
-- Apache Kafka
-- InfluxDB
-- MySQL
-- Spring AI
-- Ollama
-- Docker Compose
-- Maven
-- Lombok
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as Device or Simulator
+    participant I as Ingestion
+    participant K as Kafka
+    participant U as Usage
+    participant T as InfluxDB
+    participant A as Alert
+    participant AI as Ollama
 
-## Microservices
-
-### User Service
-
-- **Port:** `8081`
-- **Storage:** MySQL via Spring Data JPA
-- Provides user create, read, update, and delete operations.
-- Supports email validation on create and alert preference/threshold fields.
-
-#### Endpoints
-
-```text
-POST   /api/v1/user/create
-GET    /api/v1/user/{id}
-PUT    /api/v1/user/{id}
-DELETE /api/v1/user/{id}
+    D->>I: POST energy reading
+    I->>K: Publish usage event
+    K-->>U: Consume usage event
+    U->>T: Store measurement
+    U->>U: Aggregate previous-hour usage
+    U->>A: Publish alert when threshold is exceeded
+    A-->>D: Email notification via Mailpit
+    U->>AI: Supply recent usage when insight is requested
+    AI-->>D: Return overview or saving tips
 ```
 
-### Device Service
+---
 
-- **Port:** `8083`
-- **Storage:** MySQL via Spring Data JPA
-- Associates smart devices with users.
-- Helps the Usage Service resolve a device owner or user.
+## 🧩 Microservices
 
-#### Endpoints
+### 👤 User Service · `8081`
 
-```text
-POST   /api/v1/device/create
-GET    /api/v1/device/{id}
-PUT    /api/v1/device/{id}
-DELETE /api/v1/device/{id}
-GET    /api/v1/device/ids
-```
+> Manages users and the thresholds used to trigger consumption alerts.
 
-### Ingestion Service
+| Method | Endpoint | Purpose |
+|:---|:---|:---|
+| `POST` | `/api/v1/user/create` | Create a user |
+| `GET` | `/api/v1/user/{id}` | Retrieve a user |
+| `PUT` | `/api/v1/user/{id}` | Update a user |
+| `DELETE` | `/api/v1/user/{id}` | Delete a user |
 
-- **Port:** `8082`
-- Receives device usage data and publishes events to the `energy-usage-topic` Kafka topic.
-- Generates mock usage data through continuous and parallel simulators.
-- A successful HTTP response currently does not wait for Kafka publication confirmation.
+**Storage:** MySQL with Spring Data JPA and Flyway.
 
-#### Endpoint
+---
 
-```text
+### 📱 Device Service · `8083`
+
+> Associates devices with users and exposes active device IDs.
+
+| Method | Endpoint | Purpose |
+|:---|:---|:---|
+| `POST` | `/api/v1/device/create` | Register a device |
+| `GET` | `/api/v1/device/{id}` | Retrieve a device |
+| `PUT` | `/api/v1/device/{id}` | Update a device |
+| `DELETE` | `/api/v1/device/{id}` | Delete a device |
+| `GET` | `/api/v1/device/ids` | List active device IDs |
+
+**Storage:** MySQL with Spring Data JPA and Flyway.
+
+---
+
+### 📥 Ingestion Service · `8082`
+
+> Receives readings and publishes usage events to `energy-usage-topic`.
+
+```http
 POST /api/v1/ingestion
+Content-Type: application/json
 ```
-
-#### Example Request
 
 ```json
 {
@@ -159,52 +189,52 @@ POST /api/v1/ingestion
 }
 ```
 
-### Usage Service
+The simulator supports continuous and parallel data-generation modes.
 
-- **Port:** `8084`
-- Consumes usage events from `energy-usage-topic`.
-- Writes each event to the InfluxDB `energy_usage` measurement.
-- Aggregates the previous hour of usage every 10 seconds (a rolling, overlapping window).
-- Resolves the user from the device ID and checks the user's alert threshold.
-- Publishes a threshold-exceeded event to `energy-alerts`.
-- Device and user lookups are synchronous HTTP calls.
-- Repeated evaluations of an overlapping window can publish repeated alerts; deduplication is a future improvement.
+---
 
-#### Usage Insight Endpoint
+### 📊 Usage Service · `8084`
 
-```text
+> The analytics engine for consumption data.
+
+- Consumes `energy-usage-topic`
+- Stores points in the `energy_usage` InfluxDB measurement
+- Recalculates a rolling previous-hour window every 10 seconds
+- Resolves device ownership and alert preferences
+- Publishes threshold violations to `energy-alerts`
+
+```http
 GET /api/v1/usage/{userId}?days=7
 ```
 
-Returns the user's devices and their aggregated energy consumption for the requested number of days. The insight service uses this endpoint to build prompts for the local AI model.
+Returns the user's devices and aggregated consumption for the requested 1-30 day insight window.
 
-### Alert Service
+---
 
-- **Port:** `8085`
-- Consumes `energy-alerts`, builds an email, and sends it via Spring Mail.
-- Records email send success or failure in MySQL.
-- Mailpit is provided for local SMTP testing. Push and in-app notification channels are not implemented.
+### ✉️ Alert Service · `8085`
 
-### Insight Service
+> Consumes threshold alerts and sends local email notifications.
 
-- **Port:** `8086`
-- **AI provider:** Ollama through Spring AI
-- **Default model:** `qwen2.5-coder:3b`
-- **Default insight window:** 3 days, with a supported range of 1-30 days
-- Fetches the user's recent usage through the Usage Service.
-- Generates a concise energy-consumption overview.
-- Generates 3-5 practical energy-saving recommendations.
-- Returns the total usage value as part of both insight responses.
-- Uses fallback text when Ollama or the configured model is unavailable.
+- Builds an email from the alert event
+- Sends through Spring Mail
+- Records delivery success or failure in MySQL
+- Mailpit captures local SMTP messages
 
-#### Endpoints
+**Push notifications and in-app alerts are not implemented yet.**
 
-```text
-GET /api/v1/insight/overview/{userId}
-GET /api/v1/insight/saving-tips/{userId}
-```
+---
 
-#### Example Response
+### 🤖 Insight Service · `8086`
+
+> Uses Ollama and Spring AI to transform usage history into understandable recommendations.
+
+| Method | Endpoint | Result |
+|:---|:---|:---|
+| `GET` | `/api/v1/insight/overview/{userId}` | Consumption overview and total usage |
+| `GET` | `/api/v1/insight/saving-tips/{userId}` | 3-5 practical saving tips |
+
+**Default AI model:** `qwen2.5-coder:3b`
+**Default window:** 3 days · **Supported range:** 1-30 days
 
 ```json
 {
@@ -215,57 +245,49 @@ GET /api/v1/insight/saving-tips/{userId}
 }
 ```
 
-## Kafka Topics
+---
 
-| Topic | Producer | Consumer | Purpose |
-|---|---|---|---|
-| `energy-usage-topic` | Ingestion Service | Usage Service | Raw energy usage events |
-| `energy-alerts` | Usage Service | Alert Service | Threshold-exceeded alerts |
+## 🎛️ Local Infrastructure
 
-## Database Setup
+| Tool or Service | Address | Purpose |
+|:---|:---|:---|
+| MySQL | `localhost:3307` | User, device, and alert data |
+| Kafka | `localhost:9094` | External event broker |
+| Kafka UI | http://localhost:8080 | Topic and event inspection |
+| InfluxDB | http://localhost:8072 | Usage time-series storage |
+| Alert Service | http://localhost:8085 | Threshold email API |
+| Insight Service | http://localhost:8086 | AI insight API |
+| Ollama | http://localhost:11434 | Local AI model API |
+| Mailpit SMTP | `localhost:1025` | Local email capture |
+| Mailpit Inbox | http://localhost:8025 | Captured email UI |
 
-MySQL runs on host port `3307` and uses the `home_energy_tracker` database.
-The current services share this database; they do not yet implement strict
-database-per-service isolation. User, device, and alert table migrations are
-under the User Service resources:
+---
 
-Flyway migrations:
-
-```text
-V1__user_table.sql
-V2__device_table.sql
-V3__alert_table.sql
-```
-
-InfluxDB stores energy readings as points in the `energy_usage` measurement.
-The Compose service reads its initial organization, bucket, token, username,
-password, and retention settings from environment variables. Check each
-service's `application.properties` and local profile configuration when
-running the Spring applications: application-level settings must match the
-local infrastructure. Never commit real credentials.
-
-## Quick Start
+## 🚀 Quick Start
 
 ### Requirements
 
 - Docker Desktop
 - Java 21
-- Maven 3.9 or later, or the included Maven Wrapper
+- Maven 3.9+ or the included Maven Wrapper
 - Git
-- Ollama running locally
+- Ollama
 
-The Insight Service uses `qwen2.5-coder:3b` by default. Install and start the model with:
+### 1 · Install the local AI model
 
 ```bash
 ollama pull qwen2.5-coder:3b
 ollama serve
 ```
 
-You can change the model in `insight-service/src/main/resources/application.properties` and adjust the insight window with `number.of.days.for.insight`.
+The model and insight window can be changed in:
 
-### 1. Configure Environment Variables
+- `insight-service/src/main/resources/application.properties`
+- `number.of.days.for.insight`
 
-Docker Compose reads the `.env` file in the project root. Configure the required values:
+### 2 · Configure environment variables
+
+Create a project-root `.env` file:
 
 ```env
 MYSQL_ROOT_PASSWORD=<mysql-password>
@@ -277,117 +299,86 @@ INFLUXDB_RETENTION=<retention>
 INFLUXDB_TOKEN=<token>
 ```
 
-Existing `.env` and `.env.*` files are ignored by Git. Do not commit real credentials.
+> [!WARNING]
+> `.env` and `.env.*` are ignored by Git. Never commit real passwords or tokens.
 
-### 2. Start Infrastructure
-
-Run this command from the project root:
+### 3 · Start infrastructure
 
 ```bash
 docker compose up -d
-```
-
-Check container status:
-
-```bash
 docker compose ps
 ```
 
-### 3. Start the Spring Boot Services
+### 4 · Start the services
 
-Start each service in a separate terminal.
-
-**User Service**
+Open a separate terminal for each service:
 
 ```bash
-cd user-service/user-service
-./mvnw spring-boot:run
+cd user-service/user-service && ./mvnw spring-boot:run
 ```
 
-**Device Service**
-
 ```bash
-cd device-service
-./mvnw spring-boot:run
+cd device-service && ./mvnw spring-boot:run
 ```
 
-**Ingestion Service**
-
 ```bash
-cd ingestion-service/ingestion-service
-./mvnw spring-boot:run
+cd ingestion-service/ingestion-service && ./mvnw spring-boot:run
 ```
 
-**Usage Service**
-
 ```bash
-cd usage-service/usage-service
-./mvnw spring-boot:run
+cd usage-service/usage-service && ./mvnw spring-boot:run
 ```
 
-**Alert Service**
-
 ```bash
-cd alert-service
-./mvnw spring-boot:run
+cd alert-service && ./mvnw spring-boot:run
 ```
 
-**Insight Service**
-
 ```bash
-cd insight-service
-./mvnw spring-boot:run
+cd insight-service && ./mvnw spring-boot:run
 ```
 
-On Windows PowerShell, use `mvnw.cmd` instead of `./mvnw`.
+On Windows PowerShell, use `mvnw.cmd spring-boot:run`.
 
-### Service URLs
+### 5 · Verify the stack
 
-| Tool or Service | Local address |
-|---|---|
-| MySQL | `localhost:3307` |
-| Kafka external listener | `localhost:9094` |
-| Kafka UI | `http://localhost:8080` |
-| InfluxDB | `http://localhost:8072` |
-| Alert Service | `http://localhost:8085` |
-| Insight Service | `http://localhost:8086` |
-| Ollama API | `http://localhost:11434` |
-| Mailpit SMTP | `localhost:1025` |
-| Mailpit inbox UI | `http://localhost:8025` |
-
-### 4. Stop Infrastructure
-
-Stop containers while preserving stored database data:
+Open Kafka UI, InfluxDB, and Mailpit, then send a reading to the ingestion endpoint:
 
 ```bash
+curl -X POST http://localhost:8082/api/v1/ingestion \
+  -H "Content-Type: application/json" \
+  -d '{"deviceId":1,"energyConsumption":4.25,"timestamp":"2026-12-02T02:35:12Z"}'
+```
+
+### 6 · Stop infrastructure
+
+```bash
+# Preserve data
 docker compose down
-```
 
-Remove containers and volumes:
-
-```bash
+# Remove containers and stored volumes
 docker compose down -v
 ```
 
-## Data Simulator Modes
+---
 
-The ingestion service queries active device IDs and sends mock energy records.
+## 🧪 Simulator Modes
 
 | Mode | Property | Behavior |
-|---|---|---|
-| Continuous | `simulation.mode=continuous` | Sends configured requests at each interval. |
-| Parallel | `simulation.mode=parallel` | Distributes requests across 10 worker threads. |
+|:---|:---|:---|
+| **Continuous** | `simulation.mode=continuous` | Sends requests at each configured interval |
+| **Parallel** | `simulation.mode=parallel` | Sends work across 10 worker threads |
 
 Parallel mode is enabled in the default configuration.
 
-## Project Structure
+---
+
+## 🗂️ Project Structure
 
 ```text
-Home Energy Tracker/
-├── docker-compose.yml
+home-energy-tracker-iot/
+├── assets/
 ├── docker/
-│   ├── mysql/
-│   └── kafka/
+├── docker-compose.yml
 ├── user-service/
 ├── device-service/
 ├── ingestion-service/
@@ -396,32 +387,55 @@ Home Energy Tracker/
 └── insight-service/
 ```
 
-## Future Development Roadmap
+---
 
-The following items are planned improvements, not claims about existing
-functionality. Prioritize them based on the next feature or deployment goal.
+## 🗺️ Roadmap
 
-### Reliability and Correctness
+<table>
+<tr>
+<td width="33%" valign="top">
 
-- Add event IDs and idempotent processing for usage and alert events.
-- Deduplicate alerts across repeated rolling-window evaluations.
-- Define energy units, threshold boundary behavior, and late/future timestamp policy.
-- Configure bounded retries, timeouts, dead-letter handling, and safe replay for Kafka and HTTP dependencies.
-- Define the ingestion API's acknowledgement behavior based on Kafka publication success.
-- Add batch or cached ownership lookups to reduce synchronous per-device HTTP calls.
+### 🛡️ Reliability
 
-### API, Security, and Operations
+- Event IDs and idempotency
+- Alert deduplication
+- Retries and dead-letter handling
+- Unit and timestamp policies
+- Bounded HTTP/Kafka dependencies
 
-- Add complete request validation, consistent error responses, pagination, and API documentation.
-- Add authentication, authorization, TLS, least-privilege credentials, and production secret management.
-- Add health/readiness checks, structured correlation IDs, metrics, tracing, and operational dashboards.
-- Move local configuration into documented environment-based configuration and remove development-only defaults.
-- Review data retention, personal-data handling, and service/database ownership boundaries.
+</td>
+<td width="33%" valign="top">
 
-### Product and Delivery
+### 🔐 Security & Operations
 
-- Add integration and end-to-end tests for Kafka, MySQL, InfluxDB, and email delivery.
-- Add Docker images and deployment configuration for the Spring Boot services.
-- Add a frontend dashboard for devices, readings, and alert preferences.
-- Consider additional notification channels such as push or in-app alerts.
-- Consider daily/monthly reports and household or multi-tenant support.
+- Authentication and authorization
+- TLS and secret management
+- Health, readiness, metrics, tracing
+- Consistent validation and errors
+- API documentation
+
+</td>
+<td width="33%" valign="top">
+
+### ✨ Product & Delivery
+
+- Frontend energy dashboard
+- End-to-end test suite
+- Dockerized microservices
+- Push and in-app alerts
+- Reports and multi-user households
+
+</td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+**Built for visibility. Designed for smarter energy decisions.**
+
+[![Latest README Commit](https://img.shields.io/badge/Latest_commit-9f98d19-7C4DFF?style=flat-square)](https://github.com/guptakajal123/home-energy-tracker-iot/commit/9f98d19)
+[![Project](https://img.shields.io/badge/Home-Energy_Tracker-00C2A8?style=flat-square)](https://github.com/guptakajal123/home-energy-tracker-iot)
+
+</div>
