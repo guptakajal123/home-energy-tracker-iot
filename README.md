@@ -115,27 +115,11 @@ flowchart LR
 
 ## 🔄 Live Data Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant D as Device or Simulator
-    participant I as Ingestion
-    participant K as Kafka
-    participant U as Usage
-    participant T as InfluxDB
-    participant A as Alert
-    participant AI as Ollama
+<div align="center">
+  <img src="assets/live-data-flow.svg" alt="Animated data flow from smart devices through ingestion, Kafka, usage processing, InfluxDB, alerts, and on-demand AI insights" width="100%" />
+</div>
 
-    D->>I: POST energy reading
-    I->>K: Publish usage event
-    K-->>U: Consume usage event
-    U->>T: Store measurement
-    U->>U: Aggregate previous-hour usage
-    U->>A: Publish alert when threshold is exceeded
-    A-->>D: Email notification via Mailpit
-    U->>AI: Supply recent usage when insight is requested
-    AI-->>D: Return overview or saving tips
-```
+The moving packets illustrate the real service paths; they are an animation, not a live Kafka subscription or telemetry dashboard. To inspect actual events and stored readings while the local stack is running, use [Kafka UI](http://localhost:8080) and [InfluxDB](http://localhost:8072).
 
 ---
 
